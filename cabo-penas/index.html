@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rachas de viento · Cabo Peñas</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#10151e;color:#f3f6fc}body{max-width:48rem;margin:auto;padding:1.25rem}a{color:#a7cdff}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.1;margin:.6rem 0}p{margin:.65rem 0}small,.muted{color:#becadd}.card{background:#181f2c;border:1px solid #3c4a5e;border-radius:.9rem;padding:1rem;margin:1.2rem 0}.controls{display:flex;flex-wrap:wrap;gap:.8rem;margin:.5rem 0 1rem}label{display:grid;gap:.25rem}input,button{font:inherit;min-height:44px;padding:.3rem .6rem;color:inherit;background:#202a39;border:1px solid #64748b;border-radius:.45rem}button{align-self:end;cursor:pointer}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid #ffe0a1;outline-offset:3px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.55rem .35rem;border-bottom:1px solid #3c4a5e}th:nth-child(2),td:nth-child(2){text-align:right}th:last-child,td:last-child{text-align:right}strong{color:#a2e6cc}
+</style></head>
+<body><header><a href="../">← Volver a la web</a></header><main>
+<h1>Rachas de viento en Cabo Peñas</h1>
+<p class="muted">Estación AEMET 1210X · Asturias · Máximas diarias</p>
+<section class="card" aria-label="Consulta de rachas">
+<div class="controls"><label>Desde <input id="desde" type="date"></label><label>Hasta <input id="hasta" type="date"></label><button id="csv" type="button" disabled>Descargar CSV</button></div>
+<p id="datos" class="muted"></p><p id="resumen" role="status">Cargando datos…</p>
+<table hidden id="tabla"><thead><tr><th scope="col">Fecha</th><th scope="col">Racha (km/h)</th><th scope="col">Hora AEMET</th></tr></thead><tbody></tbody></table>
+<noscript>Activa JavaScript para consultar las rachas.</noscript>
+</section>
+<p><small>Fuente: <a href="https://opendata.aemet.es/centrodedescargas/productosAEMET">AEMET OpenData · Climatologías diarias</a>. La racha original en m/s se multiplica por 3,6. Pueden faltar días recientes o sin dato.</small></p></main>
+<script>
+const $ = id => document.getElementById(id);
+const desde=$('desde'),hasta=$('hasta'),csv=$('csv'),tabla=$('tabla');
+const fmt=new Intl.NumberFormat('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+let rows=[], shown=[];
+const date = iso => iso.split('-').reverse().join('/');
+const speed = row => fmt.format(row.racha_ms*3.6);
+function draw(){
+ const valid=!desde.value||!hasta.value||desde.value<=hasta.value;
+ shown=valid?rows.filter(r=>(!desde.value||r.fecha>=desde.value)&&(!hasta.value||r.fecha<=hasta.value)):[];
+ tabla.hidden=!shown.length;csv.disabled=!shown.length;
+ const body=tabla.tBodies[0];body.replaceChildren();
+ if(!shown.length){$('resumen').textContent=valid?'No hay datos en esas fechas.':'La fecha inicial debe ser anterior o igual a la final.';return;}
+ const top=shown.reduce((a,b)=>a.racha_ms>=b.racha_ms?a:b);
+ const headline=document.createElement('strong');headline.textContent=speed(top)+' km/h';
+ $('resumen').replaceChildren('Máxima del intervalo: ',headline,' el '+date(top.fecha)+' · '+shown.length+' días con dato.');
+ for(const r of shown){
+  const tr=body.insertRow();
+  for(const s of [date(r.fecha),speed(r),r.hora_aemet||'—'])tr.insertCell().textContent=s;
+ }
+}
+csv.addEventListener('click',()=>{
+ const cell=s=>'"'+String(s).replaceAll('"','""')+'"';
+ const content=['Fecha;Racha (km/h);Hora AEMET',...shown.map(r=>[r.fecha,speed(r),r.hora_aemet].map(cell).join(';'))].join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='rachas-cabo-penas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+desde.addEventListener('change',draw);hasta.addEventListener('change',draw);
+async function read(path){
+ const r=await fetch(path,{cache:'no-cache'});
+ if(!r.ok)throw Error('Datos no disponibles');
+ return r.json();
+}
+async function load(){
+ let payload,fallback=false;
+ if(location.hostname==='albertombl.github.io'){
+  try{payload=await read('https://raw.githubusercontent.com/albertombl/albertombl.github.io/main/cabo-penas/rachas.json');}
+  catch{fallback=true;payload=await read('./rachas.json');}
+ }else{payload=await read('./rachas.json');}
+ rows=payload.registros.filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.fecha)&&Number.isFinite(r.racha_ms)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+ if(!rows.length)throw Error('No hay registros');
+ const last=rows[0].fecha,first=rows.at(-1).fecha, start=new Date(last+'T12:00:00Z');
+ start.setUTCDate(start.getUTCDate()-29);
+ desde.value=[first,start.toISOString().slice(0,10)].sort().at(-1);hasta.value=last;
+ $('datos').textContent=(fallback?'Copia de respaldo · ':'')+'Histórico disponible: '+date(first)+' a '+date(last)+'.';
+ draw();
+}
+load().catch(()=>{$('resumen').textContent='No se pudieron cargar los datos. Prueba de nuevo más tarde.';});
+</script></body></html>
