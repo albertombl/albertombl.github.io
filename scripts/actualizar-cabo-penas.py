@@ -60,7 +60,7 @@ def merge(existing, payload, first, last):
 
 
 def main():
-    key = os.environ.get("AEMET_API_KEY")
+    key = os.environ.get("AEMET_API_KEY", "").strip()
     if not key:
         print("Falta el secreto AEMET_API_KEY.", file=sys.stderr)
         return 1
@@ -68,10 +68,12 @@ def main():
     first, last = today - dt.timedelta(days=30), today - dt.timedelta(days=1)
     url = (f"https://{HOST}/opendata/api/valores/climatologicos/diarios/datos"
            f"/fechaini/{first}T00%3A00%3A00UTC/fechafin/{last}T23%3A59%3A59UTC/estacion/{STATION}")
+    phase = "consulta inicial"
     try:
-        envelope = read_json(url, {"api_key": key})
+        envelope = read_json(url + "?" + urllib.parse.urlencode({"api_key": key}))
         if str(envelope.get("estado")) != "200":
             raise ValueError("AEMET no devolvió un enlace de datos correcto")
+        phase = "descarga de observaciones"
         payload = read_json(envelope["datos"])
         previous = json.loads(OUT.read_text(encoding="utf-8"))
         updated = {**previous, "registros": merge(previous["registros"], payload, first, last)}
@@ -82,7 +84,7 @@ def main():
         print(f"{len(updated['registros'])} rachas disponibles; último dato: {updated['registros'][-1]['fecha']}.")
         return 0
     except urllib.error.HTTPError as error:
-        print(f"AEMET respondió con HTTP {error.code}; se conserva el último fichero.", file=sys.stderr)
+        print(f"AEMET respondió con HTTP {error.code} en {phase}; se conserva el último fichero.", file=sys.stderr)
     except (OSError, KeyError, ValueError, TypeError, AttributeError):
         print("No se pudieron leer datos válidos de AEMET; se conserva el último fichero.", file=sys.stderr)
     return 1
