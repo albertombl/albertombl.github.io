@@ -59,6 +59,22 @@ def merge(existing, payload, first, last):
     return [merged[date] for date in sorted(merged)]
 
 
+def periods(first, last):
+    while first <= last:
+        end = min(first + dt.timedelta(days=29), last)
+        yield first, end
+        first = end + dt.timedelta(days=1)
+
+
+def download_period(first, last, key):
+    url = (f"https://{HOST}/opendata/api/valores/climatologicos/diarios/datos"
+           f"/fechaini/{first}T00%3A00%3A00UTC/fechafin/{last}T23%3A59%3A59UTC/estacion/{STATION}")
+    envelope = read_json(url + "?" + urllib.parse.urlencode({"api_key": key}))
+    if str(envelope.get("estado")) != "200":
+        raise ValueError("AEMET no devolvió un enlace de datos correcto")
+    return read_json(envelope["datos"])
+
+
 def main():
     key = os.environ.get("AEMET_API_KEY", "").strip()
     if not key:
@@ -66,17 +82,21 @@ def main():
         return 1
     today = dt.datetime.now(dt.timezone.utc).date()
     first, last = today - dt.timedelta(days=30), today - dt.timedelta(days=1)
-    url = (f"https://{HOST}/opendata/api/valores/climatologicos/diarios/datos"
-           f"/fechaini/{first}T00%3A00%3A00UTC/fechafin/{last}T23%3A59%3A59UTC/estacion/{STATION}")
+    annual_start = today - dt.timedelta(days=366)
     phase = "consulta inicial"
     try:
-        envelope = read_json(url + "?" + urllib.parse.urlencode({"api_key": key}))
-        if str(envelope.get("estado")) != "200":
-            raise ValueError("AEMET no devolvió un enlace de datos correcto")
-        phase = "descarga de observaciones"
-        payload = read_json(envelope["datos"])
         previous = json.loads(OUT.read_text(encoding="utf-8"))
-        updated = {**previous, "registros": merge(previous["registros"], payload, first, last)}
+        records = previous["registros"]
+        covered = dt.date.fromisoformat(previous.get("historico_consultado_desde") or min(
+            (v["fecha"] for v in records), default=first.isoformat()))
+        if covered > annual_start:
+            phase = "carga del histórico"
+            for a, b in periods(annual_start, min(covered - dt.timedelta(days=1), first - dt.timedelta(days=1))):
+                records = merge(records, download_period(a, b, key), a, b)
+            covered = annual_start
+        phase = "actualización reciente"
+        records = merge(records, download_period(first, last, key), first, last)
+        updated = {**previous, "historico_consultado_desde": covered.isoformat(), "registros": records}
         if updated != previous:
             temp = OUT.with_suffix(".tmp")
             temp.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
