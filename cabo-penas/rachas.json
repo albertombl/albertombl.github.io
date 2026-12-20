@@ -3,6 +3,916 @@
   "indicativo": "1210X",
   "registros": [
     {
+      "fecha": "2026-02-17",
+      "racha_ms": 15.8,
+      "hora_aemet": "10:00"
+    },
+    {
+      "fecha": "2026-02-18",
+      "racha_ms": 33.9,
+      "hora_aemet": "12:50"
+    },
+    {
+      "fecha": "2026-02-19",
+      "racha_ms": 25.8,
+      "hora_aemet": "08:10"
+    },
+    {
+      "fecha": "2026-02-20",
+      "racha_ms": 14.2,
+      "hora_aemet": "16:30"
+    },
+    {
+      "fecha": "2026-02-21",
+      "racha_ms": 6.7,
+      "hora_aemet": "15:40"
+    },
+    {
+      "fecha": "2026-02-22",
+      "racha_ms": 5.8,
+      "hora_aemet": "03:20"
+    },
+    {
+      "fecha": "2026-02-23",
+      "racha_ms": 9.7,
+      "hora_aemet": "18:00"
+    },
+    {
+      "fecha": "2026-02-24",
+      "racha_ms": 10.8,
+      "hora_aemet": "13:30"
+    },
+    {
+      "fecha": "2026-02-25",
+      "racha_ms": 10.8,
+      "hora_aemet": "00:20"
+    },
+    {
+      "fecha": "2026-02-26",
+      "racha_ms": 6.7,
+      "hora_aemet": "13:30"
+    },
+    {
+      "fecha": "2026-02-27",
+      "racha_ms": 17.5,
+      "hora_aemet": "15:00"
+    },
+    {
+      "fecha": "2026-02-28",
+      "racha_ms": 11.4,
+      "hora_aemet": "01:00"
+    },
+    {
+      "fecha": "2026-03-01",
+      "racha_ms": 7.8,
+      "hora_aemet": "18:40"
+    },
+    {
+      "fecha": "2026-03-02",
+      "racha_ms": 10.6,
+      "hora_aemet": "17:50"
+    },
+    {
+      "fecha": "2026-03-03",
+      "racha_ms": 7.5,
+      "hora_aemet": "00:10"
+    },
+    {
+      "fecha": "2026-03-04",
+      "racha_ms": 9.2,
+      "hora_aemet": "03:30"
+    },
+    {
+      "fecha": "2026-03-05",
+      "racha_ms": 17.8,
+      "hora_aemet": "17:10"
+    },
+    {
+      "fecha": "2026-03-06",
+      "racha_ms": 14.4,
+      "hora_aemet": "02:50"
+    },
+    {
+      "fecha": "2026-03-07",
+      "racha_ms": 9.7,
+      "hora_aemet": "14:40"
+    },
+    {
+      "fecha": "2026-03-08",
+      "racha_ms": 7.5,
+      "hora_aemet": "05:10"
+    },
+    {
+      "fecha": "2026-03-09",
+      "racha_ms": 9.2,
+      "hora_aemet": "09:10"
+    },
+    {
+      "fecha": "2026-03-10",
+      "racha_ms": 7.8,
+      "hora_aemet": "09:10"
+    },
+    {
+      "fecha": "2026-03-11",
+      "racha_ms": 11.9,
+      "hora_aemet": "10:00"
+    },
+    {
+      "fecha": "2026-03-12",
+      "racha_ms": 5.6,
+      "hora_aemet": "21:40"
+    },
+    {
+      "fecha": "2026-03-13",
+      "racha_ms": 22.5,
+      "hora_aemet": "17:30"
+    },
+    {
+      "fecha": "2026-03-14",
+      "racha_ms": 19.4,
+      "hora_aemet": "00:30"
+    },
+    {
+      "fecha": "2026-03-15",
+      "racha_ms": 11.9,
+      "hora_aemet": "02:40"
+    },
+    {
+      "fecha": "2026-03-16",
+      "racha_ms": 13.6,
+      "hora_aemet": "20:10"
+    },
+    {
+      "fecha": "2026-03-17",
+      "racha_ms": 11.4,
+      "hora_aemet": "00:20"
+    },
+    {
+      "fecha": "2026-03-18",
+      "racha_ms": 9.2,
+      "hora_aemet": "02:10"
+    },
+    {
+      "fecha": "2026-03-19",
+      "racha_ms": 10.8,
+      "hora_aemet": "17:50"
+    },
+    {
+      "fecha": "2026-03-20",
+      "racha_ms": 7.2,
+      "hora_aemet": "10:40"
+    },
+    {
+      "fecha": "2026-03-21",
+      "racha_ms": 6.7,
+      "hora_aemet": "15:30"
+    },
+    {
+      "fecha": "2026-03-22",
+      "racha_ms": 7.2,
+      "hora_aemet": "21:40"
+    },
+    {
+      "fecha": "2026-03-23",
+      "racha_ms": 12.5,
+      "hora_aemet": "19:20"
+    },
+    {
+      "fecha": "2026-03-24",
+      "racha_ms": 9.4,
+      "hora_aemet": "00:10"
+    },
+    {
+      "fecha": "2026-03-25",
+      "racha_ms": 10.8,
+      "hora_aemet": "07:50"
+    },
+    {
+      "fecha": "2026-03-26",
+      "racha_ms": 9.7,
+      "hora_aemet": "08:10"
+    },
+    {
+      "fecha": "2026-03-27",
+      "racha_ms": 8.9,
+      "hora_aemet": "15:00"
+    },
+    {
+      "fecha": "2026-03-28",
+      "racha_ms": 11.4,
+      "hora_aemet": "16:40"
+    },
+    {
+      "fecha": "2026-03-29",
+      "racha_ms": 10.6,
+      "hora_aemet": "07:30"
+    },
+    {
+      "fecha": "2026-03-30",
+      "racha_ms": 10.0,
+      "hora_aemet": "17:00"
+    },
+    {
+      "fecha": "2026-03-31",
+      "racha_ms": 7.2,
+      "hora_aemet": "13:00"
+    },
+    {
+      "fecha": "2026-04-01",
+      "racha_ms": 8.6,
+      "hora_aemet": "13:50"
+    },
+    {
+      "fecha": "2026-04-02",
+      "racha_ms": 10.0,
+      "hora_aemet": "05:00"
+    },
+    {
+      "fecha": "2026-04-03",
+      "racha_ms": 6.4,
+      "hora_aemet": "21:00"
+    },
+    {
+      "fecha": "2026-04-04",
+      "racha_ms": 9.7,
+      "hora_aemet": "19:40"
+    },
+    {
+      "fecha": "2026-04-05",
+      "racha_ms": 12.2,
+      "hora_aemet": "18:20"
+    },
+    {
+      "fecha": "2026-04-06",
+      "racha_ms": 12.8,
+      "hora_aemet": "00:20"
+    },
+    {
+      "fecha": "2026-04-28",
+      "racha_ms": 10.0,
+      "hora_aemet": "02:20"
+    },
+    {
+      "fecha": "2026-04-29",
+      "racha_ms": 8.9,
+      "hora_aemet": "18:30"
+    },
+    {
+      "fecha": "2026-04-30",
+      "racha_ms": 7.2,
+      "hora_aemet": "13:50"
+    },
+    {
+      "fecha": "2026-05-01",
+      "racha_ms": 8.1,
+      "hora_aemet": "00:40"
+    },
+    {
+      "fecha": "2026-05-02",
+      "racha_ms": 7.2,
+      "hora_aemet": "14:40"
+    },
+    {
+      "fecha": "2026-05-03",
+      "racha_ms": 9.4,
+      "hora_aemet": "16:30"
+    },
+    {
+      "fecha": "2026-05-04",
+      "racha_ms": 9.2,
+      "hora_aemet": "01:50"
+    },
+    {
+      "fecha": "2026-05-05",
+      "racha_ms": 12.8,
+      "hora_aemet": "Varias"
+    },
+    {
+      "fecha": "2026-05-06",
+      "racha_ms": 9.2,
+      "hora_aemet": "Varias"
+    },
+    {
+      "fecha": "2026-05-07",
+      "racha_ms": 11.1,
+      "hora_aemet": "13:20"
+    },
+    {
+      "fecha": "2026-05-08",
+      "racha_ms": 12.2,
+      "hora_aemet": "09:20"
+    },
+    {
+      "fecha": "2026-05-09",
+      "racha_ms": 9.7,
+      "hora_aemet": "Varias"
+    },
+    {
+      "fecha": "2026-05-10",
+      "racha_ms": 10.8,
+      "hora_aemet": "11:50"
+    },
+    {
+      "fecha": "2026-05-11",
+      "racha_ms": 7.8,
+      "hora_aemet": "22:20"
+    },
+    {
+      "fecha": "2026-05-12",
+      "racha_ms": 9.7,
+      "hora_aemet": "02:40"
+    },
+    {
+      "fecha": "2026-05-13",
+      "racha_ms": 12.8,
+      "hora_aemet": "20:50"
+    },
+    {
+      "fecha": "2026-05-14",
+      "racha_ms": 22.8,
+      "hora_aemet": "20:10"
+    },
+    {
+      "fecha": "2026-05-15",
+      "racha_ms": 20.0,
+      "hora_aemet": "00:10"
+    },
+    {
+      "fecha": "2026-05-16",
+      "racha_ms": 11.9,
+      "hora_aemet": "13:10"
+    },
+    {
+      "fecha": "2026-05-17",
+      "racha_ms": 8.6,
+      "hora_aemet": "03:50"
+    },
+    {
+      "fecha": "2026-05-18",
+      "racha_ms": 6.9,
+      "hora_aemet": "19:10"
+    },
+    {
+      "fecha": "2026-05-19",
+      "racha_ms": 8.6,
+      "hora_aemet": "09:40"
+    },
+    {
+      "fecha": "2026-05-20",
+      "racha_ms": 11.7,
+      "hora_aemet": "19:00"
+    },
+    {
+      "fecha": "2026-05-21",
+      "racha_ms": 12.5,
+      "hora_aemet": "16:10"
+    },
+    {
+      "fecha": "2026-05-22",
+      "racha_ms": 14.2,
+      "hora_aemet": "17:30"
+    },
+    {
+      "fecha": "2026-05-23",
+      "racha_ms": 10.3,
+      "hora_aemet": "11:40"
+    },
+    {
+      "fecha": "2026-05-24",
+      "racha_ms": 19.4,
+      "hora_aemet": "20:10"
+    },
+    {
+      "fecha": "2026-05-25",
+      "racha_ms": 16.4,
+      "hora_aemet": "21:10"
+    },
+    {
+      "fecha": "2026-05-26",
+      "racha_ms": 10.8,
+      "hora_aemet": "09:30"
+    },
+    {
+      "fecha": "2026-05-27",
+      "racha_ms": 23.3,
+      "hora_aemet": "19:50"
+    },
+    {
+      "fecha": "2026-05-28",
+      "racha_ms": 12.8,
+      "hora_aemet": "09:30"
+    },
+    {
+      "fecha": "2026-05-29",
+      "racha_ms": 8.3,
+      "hora_aemet": "04:20"
+    },
+    {
+      "fecha": "2026-05-30",
+      "racha_ms": 8.1,
+      "hora_aemet": "11:50"
+    },
+    {
+      "fecha": "2026-05-31",
+      "racha_ms": 6.1,
+      "hora_aemet": "15:30"
+    },
+    {
+      "fecha": "2026-06-01",
+      "racha_ms": 7.2,
+      "hora_aemet": "21:40"
+    },
+    {
+      "fecha": "2026-06-02",
+      "racha_ms": 17.8,
+      "hora_aemet": "12:20"
+    },
+    {
+      "fecha": "2026-06-03",
+      "racha_ms": 13.1,
+      "hora_aemet": "23:40"
+    },
+    {
+      "fecha": "2026-06-04",
+      "racha_ms": 19.7,
+      "hora_aemet": "07:50"
+    },
+    {
+      "fecha": "2026-06-05",
+      "racha_ms": 11.7,
+      "hora_aemet": "18:50"
+    },
+    {
+      "fecha": "2026-06-06",
+      "racha_ms": 20.3,
+      "hora_aemet": "03:50"
+    },
+    {
+      "fecha": "2026-06-07",
+      "racha_ms": 9.2,
+      "hora_aemet": "10:30"
+    },
+    {
+      "fecha": "2026-06-08",
+      "racha_ms": 10.6,
+      "hora_aemet": "16:20"
+    },
+    {
+      "fecha": "2026-06-09",
+      "racha_ms": 5.6,
+      "hora_aemet": "18:00"
+    },
+    {
+      "fecha": "2026-06-10",
+      "racha_ms": 5.8,
+      "hora_aemet": "16:20"
+    },
+    {
+      "fecha": "2026-06-11",
+      "racha_ms": 12.2,
+      "hora_aemet": "16:50"
+    },
+    {
+      "fecha": "2026-06-12",
+      "racha_ms": 16.7,
+      "hora_aemet": "21:30"
+    },
+    {
+      "fecha": "2026-06-13",
+      "racha_ms": 15.8,
+      "hora_aemet": "00:50"
+    },
+    {
+      "fecha": "2026-06-14",
+      "racha_ms": 14.7,
+      "hora_aemet": "22:00"
+    },
+    {
+      "fecha": "2026-06-15",
+      "racha_ms": 14.2,
+      "hora_aemet": "04:20"
+    },
+    {
+      "fecha": "2026-06-16",
+      "racha_ms": 8.1,
+      "hora_aemet": "17:30"
+    },
+    {
+      "fecha": "2026-06-17",
+      "racha_ms": 11.1,
+      "hora_aemet": "22:00"
+    },
+    {
+      "fecha": "2026-06-18",
+      "racha_ms": 8.3,
+      "hora_aemet": "04:30"
+    },
+    {
+      "fecha": "2026-06-19",
+      "racha_ms": 5.8,
+      "hora_aemet": "18:50"
+    },
+    {
+      "fecha": "2026-06-20",
+      "racha_ms": 9.4,
+      "hora_aemet": "17:20"
+    },
+    {
+      "fecha": "2026-06-21",
+      "racha_ms": 12.5,
+      "hora_aemet": "04:30"
+    },
+    {
+      "fecha": "2026-06-22",
+      "racha_ms": 17.5,
+      "hora_aemet": "01:30"
+    },
+    {
+      "fecha": "2026-06-23",
+      "racha_ms": 6.4,
+      "hora_aemet": "15:40"
+    },
+    {
+      "fecha": "2026-06-24",
+      "racha_ms": 17.8,
+      "hora_aemet": "22:50"
+    },
+    {
+      "fecha": "2026-06-25",
+      "racha_ms": 12.8,
+      "hora_aemet": "15:50"
+    },
+    {
+      "fecha": "2026-06-26",
+      "racha_ms": 9.7,
+      "hora_aemet": "01:40"
+    },
+    {
+      "fecha": "2026-06-27",
+      "racha_ms": 5.6,
+      "hora_aemet": "12:50"
+    },
+    {
+      "fecha": "2026-07-04",
+      "racha_ms": 12.2,
+      "hora_aemet": "07:20"
+    },
+    {
+      "fecha": "2026-07-05",
+      "racha_ms": 13.1,
+      "hora_aemet": "17:10"
+    },
+    {
+      "fecha": "2026-07-06",
+      "racha_ms": 11.7,
+      "hora_aemet": "20:50"
+    },
+    {
+      "fecha": "2026-07-07",
+      "racha_ms": 10.6,
+      "hora_aemet": "02:50"
+    },
+    {
+      "fecha": "2026-07-08",
+      "racha_ms": 6.4,
+      "hora_aemet": "00:30"
+    },
+    {
+      "fecha": "2026-07-09",
+      "racha_ms": 5.8,
+      "hora_aemet": "16:40"
+    },
+    {
+      "fecha": "2026-07-10",
+      "racha_ms": 5.8,
+      "hora_aemet": "19:40"
+    },
+    {
+      "fecha": "2026-07-11",
+      "racha_ms": 12.8,
+      "hora_aemet": "23:00"
+    },
+    {
+      "fecha": "2026-07-12",
+      "racha_ms": 12.2,
+      "hora_aemet": "09:10"
+    },
+    {
+      "fecha": "2026-07-13",
+      "racha_ms": 8.1,
+      "hora_aemet": "17:00"
+    },
+    {
+      "fecha": "2026-07-15",
+      "racha_ms": 9.2,
+      "hora_aemet": "12:00"
+    },
+    {
+      "fecha": "2026-07-16",
+      "racha_ms": 9.7,
+      "hora_aemet": "18:40"
+    },
+    {
+      "fecha": "2026-07-17",
+      "racha_ms": 7.5,
+      "hora_aemet": "12:40"
+    },
+    {
+      "fecha": "2026-07-18",
+      "racha_ms": 9.7,
+      "hora_aemet": "14:10"
+    },
+    {
+      "fecha": "2026-07-19",
+      "racha_ms": 8.6,
+      "hora_aemet": "00:20"
+    },
+    {
+      "fecha": "2026-07-20",
+      "racha_ms": 13.1,
+      "hora_aemet": "16:00"
+    },
+    {
+      "fecha": "2026-07-21",
+      "racha_ms": 14.4,
+      "hora_aemet": "14:30"
+    },
+    {
+      "fecha": "2026-07-22",
+      "racha_ms": 10.6,
+      "hora_aemet": "15:50"
+    },
+    {
+      "fecha": "2026-07-23",
+      "racha_ms": 7.8,
+      "hora_aemet": "12:10"
+    },
+    {
+      "fecha": "2026-07-24",
+      "racha_ms": 13.6,
+      "hora_aemet": "11:50"
+    },
+    {
+      "fecha": "2026-07-25",
+      "racha_ms": 13.6,
+      "hora_aemet": "03:10"
+    },
+    {
+      "fecha": "2026-07-26",
+      "racha_ms": 11.1,
+      "hora_aemet": "02:30"
+    },
+    {
+      "fecha": "2026-07-27",
+      "racha_ms": 14.2,
+      "hora_aemet": "23:59"
+    },
+    {
+      "fecha": "2026-07-28",
+      "racha_ms": 13.3,
+      "hora_aemet": "02:00"
+    },
+    {
+      "fecha": "2026-07-29",
+      "racha_ms": 7.5,
+      "hora_aemet": "11:10"
+    },
+    {
+      "fecha": "2026-07-30",
+      "racha_ms": 6.4,
+      "hora_aemet": "04:30"
+    },
+    {
+      "fecha": "2026-07-31",
+      "racha_ms": 10.3,
+      "hora_aemet": "23:10"
+    },
+    {
+      "fecha": "2026-08-01",
+      "racha_ms": 11.4,
+      "hora_aemet": "01:40"
+    },
+    {
+      "fecha": "2026-08-02",
+      "racha_ms": 7.8,
+      "hora_aemet": "16:10"
+    },
+    {
+      "fecha": "2026-08-03",
+      "racha_ms": 5.3,
+      "hora_aemet": "Varias"
+    },
+    {
+      "fecha": "2026-08-04",
+      "racha_ms": 9.7,
+      "hora_aemet": "15:10"
+    },
+    {
+      "fecha": "2026-08-05",
+      "racha_ms": 9.2,
+      "hora_aemet": "23:59"
+    },
+    {
+      "fecha": "2026-08-06",
+      "racha_ms": 12.8,
+      "hora_aemet": "17:40"
+    },
+    {
+      "fecha": "2026-08-07",
+      "racha_ms": 10.6,
+      "hora_aemet": "01:20"
+    },
+    {
+      "fecha": "2026-08-08",
+      "racha_ms": 8.9,
+      "hora_aemet": "05:30"
+    },
+    {
+      "fecha": "2026-08-09",
+      "racha_ms": 8.6,
+      "hora_aemet": "06:00"
+    },
+    {
+      "fecha": "2026-08-10",
+      "racha_ms": 7.5,
+      "hora_aemet": "14:10"
+    },
+    {
+      "fecha": "2026-08-11",
+      "racha_ms": 6.1,
+      "hora_aemet": "15:50"
+    },
+    {
+      "fecha": "2026-08-12",
+      "racha_ms": 5.3,
+      "hora_aemet": "14:40"
+    },
+    {
+      "fecha": "2026-08-13",
+      "racha_ms": 6.1,
+      "hora_aemet": "15:20"
+    },
+    {
+      "fecha": "2026-08-14",
+      "racha_ms": 5.8,
+      "hora_aemet": "14:50"
+    },
+    {
+      "fecha": "2026-08-15",
+      "racha_ms": 10.6,
+      "hora_aemet": "15:10"
+    },
+    {
+      "fecha": "2026-08-16",
+      "racha_ms": 7.5,
+      "hora_aemet": "06:40"
+    },
+    {
+      "fecha": "2026-08-17",
+      "racha_ms": 8.3,
+      "hora_aemet": "21:20"
+    },
+    {
+      "fecha": "2026-08-18",
+      "racha_ms": 10.0,
+      "hora_aemet": "14:50"
+    },
+    {
+      "fecha": "2026-08-19",
+      "racha_ms": 8.9,
+      "hora_aemet": "16:00"
+    },
+    {
+      "fecha": "2026-08-20",
+      "racha_ms": 10.6,
+      "hora_aemet": "22:20"
+    },
+    {
+      "fecha": "2026-08-21",
+      "racha_ms": 13.1,
+      "hora_aemet": "13:30"
+    },
+    {
+      "fecha": "2026-08-22",
+      "racha_ms": 14.2,
+      "hora_aemet": "13:20"
+    },
+    {
+      "fecha": "2026-08-23",
+      "racha_ms": 10.0,
+      "hora_aemet": "11:10"
+    },
+    {
+      "fecha": "2026-08-24",
+      "racha_ms": 9.7,
+      "hora_aemet": "08:50"
+    },
+    {
+      "fecha": "2026-08-25",
+      "racha_ms": 8.3,
+      "hora_aemet": "03:50"
+    },
+    {
+      "fecha": "2026-08-26",
+      "racha_ms": 18.1,
+      "hora_aemet": "20:00"
+    },
+    {
+      "fecha": "2026-08-27",
+      "racha_ms": 10.6,
+      "hora_aemet": "Varias"
+    },
+    {
+      "fecha": "2026-08-28",
+      "racha_ms": 15.8,
+      "hora_aemet": "18:00"
+    },
+    {
+      "fecha": "2026-08-29",
+      "racha_ms": 6.9,
+      "hora_aemet": "16:10"
+    },
+    {
+      "fecha": "2026-08-30",
+      "racha_ms": 10.3,
+      "hora_aemet": "13:20"
+    },
+    {
+      "fecha": "2026-08-31",
+      "racha_ms": 6.7,
+      "hora_aemet": "13:30"
+    },
+    {
+      "fecha": "2026-09-01",
+      "racha_ms": 10.0,
+      "hora_aemet": "15:00"
+    },
+    {
+      "fecha": "2026-09-02",
+      "racha_ms": 8.9,
+      "hora_aemet": "20:20"
+    },
+    {
+      "fecha": "2026-09-03",
+      "racha_ms": 12.2,
+      "hora_aemet": "15:30"
+    },
+    {
+      "fecha": "2026-09-04",
+      "racha_ms": 11.4,
+      "hora_aemet": "08:00"
+    },
+    {
+      "fecha": "2026-09-05",
+      "racha_ms": 15.6,
+      "hora_aemet": "11:10"
+    },
+    {
+      "fecha": "2026-09-06",
+      "racha_ms": 11.1,
+      "hora_aemet": "05:50"
+    },
+    {
+      "fecha": "2026-09-07",
+      "racha_ms": 5.0,
+      "hora_aemet": "07:30"
+    },
+    {
+      "fecha": "2026-09-08",
+      "racha_ms": 11.9,
+      "hora_aemet": "14:40"
+    },
+    {
+      "fecha": "2026-09-09",
+      "racha_ms": 8.6,
+      "hora_aemet": "21:00"
+    },
+    {
+      "fecha": "2026-09-10",
+      "racha_ms": 8.9,
+      "hora_aemet": "12:50"
+    },
+    {
+      "fecha": "2026-09-11",
+      "racha_ms": 10.3,
+      "hora_aemet": "20:40"
+    },
+    {
+      "fecha": "2026-09-12",
+      "racha_ms": 13.3,
+      "hora_aemet": "20:20"
+    },
+    {
+      "fecha": "2026-09-13",
+      "racha_ms": 11.9,
+      "hora_aemet": "13:00"
+    },
+    {
+      "fecha": "2026-09-14",
+      "racha_ms": 10.8,
+      "hora_aemet": "23:10"
+    },
+    {
       "fecha": "2026-09-15",
       "racha_ms": 16.1,
       "hora_aemet": "09:50"
@@ -473,5 +1383,5 @@
       "hora_aemet": "15:00"
     }
   ],
-  "historico_consultado_desde": "2026-09-15"
+  "historico_consultado_desde": "2026-02-17"
 }
