@@ -32,6 +32,7 @@ const desde=$('desde'),hasta=$('hasta'),csv=$('csv'),tabla=$('tabla');
 const fmt=new Intl.NumberFormat('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
 let rows=[], shown=[];
 const CONSORCIO=120, DAY_MS=86400000;
+const exceeds=v=>v-CONSORCIO>1e-9;
 function yearWindow(now){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('sv-SE',{
   timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'
@@ -53,7 +54,7 @@ function drawAnnual(){
   if(text!==undefined)node.textContent=text;
   svg.append(node);return node;
  }
- const peaks=observations.filter(r=>r.v>CONSORCIO);
+ const peaks=observations.filter(r=>exceeds(r.v));
  const max=observations.reduce((peak,r)=>!peak||r.v>peak.v?r:peak,null);
  const lastRecord=observations.at(-1);
  svg.replaceChildren();
@@ -82,8 +83,8 @@ function drawAnnual(){
  add('line',{x1:left,y1:y(CONSORCIO),x2:right,y2:y(CONSORCIO),class:'threshold'});
  for(let i=0;i<observations.length;i++){
   const r=observations[i], prev=observations[i-1],next=observations[i+1];
-  if(r.v>CONSORCIO||((!prev||r.t-prev.t>DAY_MS)&&(!next||next.t-r.t>DAY_MS))){
-   const dot=add('circle',{cx:x(r.t),cy:y(r.v),r:r.v>CONSORCIO?4.6:2.8,class:r.v>CONSORCIO?'exceeded':'dot'});
+  if(exceeds(r.v)||((!prev||r.t-prev.t>DAY_MS)&&(!next||next.t-r.t>DAY_MS))){
+   const dot=add('circle',{cx:x(r.t),cy:y(r.v),r:exceeds(r.v)?4.6:2.8,class:exceeds(r.v)?'exceeded':'dot'});
    const title=document.createElementNS(ns,'title');title.textContent=date(r.fecha)+' · '+speed(r)+' km/h';dot.append(title);
   }
  }
