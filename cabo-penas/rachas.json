@@ -3,6 +3,86 @@
   "indicativo": "1210X",
   "registros": [
     {
+      "fecha": "2026-11-20",
+      "racha_ms": 15.8,
+      "hora_aemet": "01:50"
+    },
+    {
+      "fecha": "2026-11-21",
+      "racha_ms": 22.2,
+      "hora_aemet": "21:00"
+    },
+    {
+      "fecha": "2026-11-22",
+      "racha_ms": 20.8,
+      "hora_aemet": "00:20"
+    },
+    {
+      "fecha": "2026-11-23",
+      "racha_ms": 7.8,
+      "hora_aemet": "01:10"
+    },
+    {
+      "fecha": "2026-11-24",
+      "racha_ms": 17.8,
+      "hora_aemet": "17:30"
+    },
+    {
+      "fecha": "2026-11-25",
+      "racha_ms": 24.7,
+      "hora_aemet": "15:00"
+    },
+    {
+      "fecha": "2026-11-26",
+      "racha_ms": 10.6,
+      "hora_aemet": "00:10"
+    },
+    {
+      "fecha": "2026-11-27",
+      "racha_ms": 5.6,
+      "hora_aemet": "18:10"
+    },
+    {
+      "fecha": "2026-11-28",
+      "racha_ms": 6.9,
+      "hora_aemet": "Varias"
+    },
+    {
+      "fecha": "2026-11-29",
+      "racha_ms": 13.9,
+      "hora_aemet": "03:40"
+    },
+    {
+      "fecha": "2026-11-30",
+      "racha_ms": 5.8,
+      "hora_aemet": "05:30"
+    },
+    {
+      "fecha": "2026-12-01",
+      "racha_ms": 4.4,
+      "hora_aemet": "00:50"
+    },
+    {
+      "fecha": "2026-12-02",
+      "racha_ms": 5.8,
+      "hora_aemet": "16:50"
+    },
+    {
+      "fecha": "2026-12-03",
+      "racha_ms": 6.4,
+      "hora_aemet": "20:50"
+    },
+    {
+      "fecha": "2026-12-04",
+      "racha_ms": 4.2,
+      "hora_aemet": "00:40"
+    },
+    {
+      "fecha": "2026-12-05",
+      "racha_ms": 4.7,
+      "hora_aemet": "Varias"
+    },
+    {
       "fecha": "2026-12-06",
       "racha_ms": 11.7,
       "hora_aemet": "09:00"
@@ -14,7 +94,7 @@
     },
     {
       "fecha": "2026-12-08",
-      "racha_ms": 10,
+      "racha_ms": 10.0,
       "hora_aemet": "14:50"
     },
     {
