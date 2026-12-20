@@ -5,6 +5,7 @@ import math
 import os
 import pathlib
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,6 +24,8 @@ def read_json(url, headers=None):
     target = urllib.parse.urlsplit(url)
     if target.scheme != "https" or target.netloc != HOST:
         raise ValueError("Enlace de datos inesperado")
+    # AEMET limits request frequency; space out the one-time historical download.
+    time.sleep(2)
     req = urllib.request.Request(url, headers=headers or {})
     with urllib.request.build_opener(NoRedirect()).open(req, timeout=30) as res:
         data = res.read(2_000_001)
