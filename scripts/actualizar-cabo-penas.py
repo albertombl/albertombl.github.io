@@ -69,10 +69,17 @@ def periods(first, last):
 def download_period(first, last, key):
     url = (f"https://{HOST}/opendata/api/valores/climatologicos/diarios/datos"
            f"/fechaini/{first}T00%3A00%3A00UTC/fechafin/{last}T23%3A59%3A59UTC/estacion/{STATION}")
-    envelope = read_json(url + "?" + urllib.parse.urlencode({"api_key": key}))
-    if str(envelope.get("estado")) != "200":
-        raise ValueError("AEMET no devolvió un enlace de datos correcto")
-    return read_json(envelope["datos"])
+    step = "consulta"
+    try:
+        envelope = read_json(url + "?" + urllib.parse.urlencode({"api_key": key}))
+        if str(envelope.get("estado")) != "200":
+            raise ValueError(f"AEMET no facilitó datos en {first} a {last}")
+        step = "enlace de datos"
+        return read_json(envelope["datos"])
+    except urllib.error.HTTPError as error:
+        body = error.read(4096).decode("utf-8", errors="ignore").lower()
+        reason = "clave caducada" if "expirad" in body or "expired" in body else "respuesta sin detalle"
+        raise ValueError(f"HTTP {error.code} ({reason}) en {step}, {first} a {last}") from None
 
 
 def main():
@@ -89,11 +96,16 @@ def main():
         records = previous["registros"]
         covered = dt.date.fromisoformat(previous.get("historico_consultado_desde") or min(
             (v["fecha"] for v in records), default=first.isoformat()))
+        history_error = None
         if covered > annual_start:
             phase = "carga del histórico"
-            for a, b in periods(annual_start, min(covered - dt.timedelta(days=1), first - dt.timedelta(days=1))):
-                records = merge(records, download_period(a, b, key), a, b)
-            covered = annual_start
+            for a, b in reversed(list(periods(annual_start, min(covered - dt.timedelta(days=1), first - dt.timedelta(days=1))))):
+                try:
+                    records = merge(records, download_period(a, b, key), a, b)
+                except ValueError as error:
+                    history_error = str(error)
+                    break
+                covered = a
         phase = "actualización reciente"
         records = merge(records, download_period(first, last, key), first, last)
         updated = {**previous, "historico_consultado_desde": covered.isoformat(), "registros": records}
@@ -101,11 +113,15 @@ def main():
             temp = OUT.with_suffix(".tmp")
             temp.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             temp.replace(OUT)
+        if history_error:
+            print(f"Histórico incompleto: {history_error}", file=sys.stderr)
         print(f"{len(updated['registros'])} rachas disponibles; último dato: {updated['registros'][-1]['fecha']}.")
         return 0
     except urllib.error.HTTPError as error:
         print(f"AEMET respondió con HTTP {error.code} en {phase}; se conserva el último fichero.", file=sys.stderr)
-    except (OSError, KeyError, ValueError, TypeError, AttributeError):
+    except ValueError as error:
+        print(f"{phase}: {error}" if str(error).startswith("HTTP ") else "AEMET no devolvió datos válidos.", file=sys.stderr)
+    except (OSError, KeyError, TypeError, AttributeError):
         print("No se pudieron leer datos válidos de AEMET; se conserva el último fichero.", file=sys.stderr)
     return 1
 
