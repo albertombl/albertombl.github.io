@@ -1,0 +1,66 @@
+{
+  "estacion": "Cabo Peñas",
+  "indicativo": "1210X",
+  "registros": [
+    {
+      "fecha": "2026-12-06",
+      "racha_ms": 11.7,
+      "hora_aemet": "09:00"
+    },
+    {
+      "fecha": "2026-12-07",
+      "racha_ms": 9.2,
+      "hora_aemet": "16:10"
+    },
+    {
+      "fecha": "2026-12-08",
+      "racha_ms": 10,
+      "hora_aemet": "14:50"
+    },
+    {
+      "fecha": "2026-12-09",
+      "racha_ms": 12.8,
+      "hora_aemet": "17:10"
+    },
+    {
+      "fecha": "2026-12-10",
+      "racha_ms": 9.4,
+      "hora_aemet": "00:40"
+    },
+    {
+      "fecha": "2026-12-11",
+      "racha_ms": 8.9,
+      "hora_aemet": "14:40"
+    },
+    {
+      "fecha": "2026-12-12",
+      "racha_ms": 6.4,
+      "hora_aemet": "11:50"
+    },
+    {
+      "fecha": "2026-12-13",
+      "racha_ms": 5.8,
+      "hora_aemet": "Varias"
+    },
+    {
+      "fecha": "2026-12-14",
+      "racha_ms": 5.8,
+      "hora_aemet": "00:10"
+    },
+    {
+      "fecha": "2026-12-15",
+      "racha_ms": 6.7,
+      "hora_aemet": "23:30"
+    },
+    {
+      "fecha": "2026-12-16",
+      "racha_ms": 13.3,
+      "hora_aemet": "16:50"
+    },
+    {
+      "fecha": "2026-12-17",
+      "racha_ms": 9.4,
+      "hora_aemet": "15:00"
+    }
+  ]
+}
