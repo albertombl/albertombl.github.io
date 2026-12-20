@@ -96,6 +96,8 @@ def main():
         records = previous["registros"]
         covered = dt.date.fromisoformat(previous.get("historico_consultado_desde") or min(
             (v["fecha"] for v in records), default=first.isoformat()))
+        phase = "actualización reciente"
+        records = merge(records, download_period(first, last, key), first, last)
         history_error = None
         if covered > annual_start:
             phase = "carga del histórico"
@@ -106,8 +108,6 @@ def main():
                     history_error = str(error)
                     break
                 covered = a
-        phase = "actualización reciente"
-        records = merge(records, download_period(first, last, key), first, last)
         updated = {**previous, "historico_consultado_desde": covered.isoformat(), "registros": records}
         if updated != previous:
             temp = OUT.with_suffix(".tmp")
