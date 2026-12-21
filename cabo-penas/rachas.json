@@ -1681,6 +1681,11 @@
       "fecha": "2026-12-17",
       "racha_ms": 9.4,
       "hora_aemet": "15:00"
+    },
+    {
+      "fecha": "2026-12-18",
+      "racha_ms": 20.8,
+      "hora_aemet": "07:50"
     }
   ],
   "historico_consultado_desde": "2025-12-19"
