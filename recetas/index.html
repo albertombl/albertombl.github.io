@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recetario | Alberto Menéndez Blanco</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:20px;background:#faf7ef;color:#183d32;font:17px/1.5 system-ui}a{color:inherit}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid #bdc9bc;padding:8px 0 18px;font-size:15px}h1,h2,h3{font:normal 2rem/1.1 Georgia;margin:20px 0}h1{font-size:clamp(38px,7vw,68px)}h3{font-size:28px}small,strong{color:#98401d;font-weight:650}button,select,input{font:inherit;color:inherit;padding:10px;border:1px solid #93a89a;border-radius:10px;background:white;max-width:100%;min-width:0}button,select{cursor:pointer}button{background:#184e3e;color:white;padding:11px 18px}button:hover{background:#25644e}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:22px 0}.card,article{display:block;background:white;padding:22px;border-radius:18px;border:1px solid #deded1;text-decoration:none}.card:hover{border-color:#184e3e}.card{background:linear-gradient(120deg,#fff,#edf1df)}.card:nth-child(4n+2),.card:nth-child(4n+3){background:linear-gradient(120deg,#fff,#fae5d6)}.card p{margin:0 0 20px;font-size:15px}.card b{float:right}article{max-width:720px;margin:18px auto}label{display:block}input[type=checkbox]{width:21px;height:21px;vertical-align:middle;accent-color:#184e3e}label:has(input:checked) span{text-decoration:line-through;opacity:.65}.ingredient{border-bottom:1px solid #eee;padding:10px 0}.fields{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.fields label{flex:1 1 125px;font-size:15px}.fields input,.fields select{display:block;width:100%;font-size:17px}li{margin:14px 0}ol{padding-left:24px}#guide{font-size:22px}#status{display:block;font-size:14px}#wake{background:#edf1df;padding:12px;border-radius:12px}button:disabled{opacity:.45}input[type=search]{flex:1 1 220px}
+</style>
+<nav><a href="../#herramientas">← Herramientas</a><a href="#">Recetario</a></nav>
+<main id="home"><h1>Recetario</h1>
+<div class="row"><input id="query" type="search" aria-label="Buscar" placeholder="Busca un plato o ingrediente"><select id="category" aria-label="Tipo de plato"><option value="">Todos los tipos</option></select></div>
+<div class="grid" id="cards"></div></main>
+<section id="detail" hidden><p><a href="#">← Todas las recetas</a></p>
+<article><small id="type"></small><h1 id="title"></h1>
+<div id="wake"><label><input id="keep" type="checkbox" checked> Mantener pantalla encendida</label><output id="status"></output></div>
+<p id="note"></p>
+<div class="fields"><label>Personas<select id="people"></select></label><label>Ingrediente<select id="base"></select></label><label id="weight">Gramos<input id="amount" type="number" min="0.1" step="any" inputmode="decimal"></label></div>
+<output id="estimate"></output>
+<h2>Ingredientes</h2><div id="list"></div>
+<p><button id="cook">Empezar a cocinar</button></p><div id="guide" hidden><small id="count"></small><p id="step"></p><div class="row"><button id="prev">Anterior</button><button id="next">Siguiente</button></div></div>
+<div id="method"><h2>Preparación</h2><ol id="steps"></ol></div>
+</article></section>
+<script>
+const recipes=[
+['carbonara','Pasta','Carbonara con bacon',2,[['Pasta',250],['Bacon',130],['Huevos',2,'ud'],['Queso rallado'],['Agua de cocción',30,'ml'],['Sal y pimienta']],
+'La base lleva 250 g de pasta y dos huevos. Ajusta el agua al ligar la salsa.',
+['Dora el bacon en una sartén amplia. Bate los huevos con el queso y la pimienta.','Cuece la pasta en agua con sal. Cinco minutos antes de acabar, reserva agua de cocción.','Escurre la pasta y mézclala con el bacon. Retira del fuego y espera a que deje de chisporrotear.','Incorpora el huevo con el queso y remueve sin parar. Añade el agua poco a poco hasta obtener una salsa cremosa. Sirve enseguida.']],
+['arroz','Arroces','Arroz con salchichas y lomo',2.5,[['Arroz redondo',240],['Salchichas',6,'ud'],['Lomo en dados'],['Cebolla, ajo y pimiento'],['Tomate triturado'],['Aceite, pimentón y sal'],['Caldo caliente',720,'ml']],
+'Paellera de 36 cm. Los 240 g de arroz y el caldo son orientativos. La evaporación depende del diámetro y de la potencia.',
+['Dora las salchichas troceadas y el lomo en aceite. Reserva la carne.','Pocha la cebolla y el pimiento. Añade el ajo y después el tomate. Deja reducir.','Aparta del fuego para añadir el pimentón. Devuelve la carne, incorpora el arroz y rehoga un minuto.','Añade el caldo caliente, ajusta la sal y reparte el arroz. Cuece 8 minutos a fuego vivo y 9–11 a fuego suave, según el grano. Comprueba el punto y deja reposar 5 minutos.']],
+['albondigas','Carnes','Albóndigas con patatas',4,[['Carne picada',600],['Miga de pan',40],['Leche para la miga'],['Huevo',1,'ud'],['Patatas',600],['Cebolla, puerro y zanahoria'],['Aceite, sal y pimienta'],['Caldo para cubrir']],
+'Base de 600 g de carne. Cantidades de miga, huevo y patatas orientativas. Potencias para inducción de 0 a 9.',
+['Remoja la miga en leche y escúrrela. Mezcla con la carne, el huevo, sal y pimienta. Forma bolas del mismo tamaño.','Dora las albóndigas por tandas y reserva. Dora las patatas troceadas 3–4 minutos al 7 y retíralas.','Pocha la cebolla, el puerro y la zanahoria picados 8 minutos al 5. Añade caldo y tritura si prefieres una salsa fina.','Incorpora las patatas, cubre con caldo y cuece a fuego suave 10–12 minutos.','Añade las albóndigas y cuece unos 10 minutos más. Comprueba que estén bien hechas en el centro y las patatas tiernas.']],
+['fabada','Legumbres','Fabada asturiana',10,[['Fabes secas',1000],['Chorizos',3,'ud'],['Morcillas',3,'ud'],['Tocino ibérico'],['Pimentón dulce',1,'cdta'],['Aceite',2.5,'cda'],['Agua hasta cubrir 1 cm',0,''],['Sal al final']],
+'Sin ajo. Versión adaptada a olla convencional. El tiempo depende de la cosecha y del remojo.',
+['Deja las fabes a remojo toda la noche en abundante agua fría.','Escurre y coloca las fabes en una olla amplia. Pon el compango encima y cubre con agua fría un centímetro por encima.','Calienta el aceite, retíralo del fuego y mezcla el pimentón sin quemarlo. Incorpora a la olla.','Lleva a ebullición y desespuma. Baja el fuego y mantén un hervor muy suave, unas 2–3 horas. Mueve la olla por las asas y añade agua si hace falta.','Prueba varias fabes y prolonga la cocción si siguen duras. Rectifica de sal y deja reposar antes de cortar el compango.']]
+]
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2}),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+for(let c of [...new Set(recipes.map(r=>r[1]))].sort()) $('category').add(new Option(c,c))
+function render(){
+$('cards').innerHTML=recipes.filter(r=>(!$('category').value||r[1]==$('category').value)&&norm([r[2],r[4]].join(' ')).includes(norm($('query').value.trim()))).map(([id,c,t,n,i])=>'<a class="card" href="#'+id+'"><small>'+c+'</small><h3>'+t+'</h3><p>'+i.slice(0,3).map(x=>x[0]).join(' · ')+'</p>Base para '+fmt(n)+' personas<b>→</b></a>').join('')||'No hay recetas con esos filtros.'
+}
+$('category').onchange=$('query').oninput=render
+let current,lock,version=0,ratio,index
+async function wake(){
+const v=++version,out=$('status')
+if(lock){lock.release().catch(()=>{});lock=null}
+if(!current||!$('keep').checked||document.hidden){out.value='Apagado normal';return}
+if(!navigator.wakeLock){out.value='Función no disponible en este navegador';return}
+out.value='Solicitando…'
+try{
+let w=await navigator.wakeLock.request('screen')
+if(version!==v){w.release();return}
+lock=w;out.value='Activa · Pantalla encendida'
+w.onrelease=()=>{if(lock===w){lock=null;out.value='Interrumpida. Desmarca y vuelve a marcar para reintentar.'}}
+}catch{if(v===version)out.value='Bloqueo no disponible. Revisa el ahorro de batería.'}
+}
+$('keep').onchange=wake
+document.addEventListener('visibilitychange',wake)
+window.onpageshow=e=>{if(e.persisted)wake()}
+window.onpagehide=()=>{version++;lock?.release();lock=null}
+for(let n=.5;n<=20;n+=.5)$('people').add(new Option(fmt(n),n))
+function scale(source){
+let [, , ,n,i]=current,ref=i[+$('base').value][1]
+if(source==='amount'){
+let a=$('amount').valueAsNumber
+if(!(a>=0.1&&a<=100000)){$('estimate').value='Introduce entre 0,1 y 100 000 g';$('list').innerHTML='';return}
+ratio=a/ref;$('people').value=String(+(n*ratio).toFixed(6))
+}else{
+if(source==='people')ratio=+$('people').value/n
+$('amount').value=+(ref*ratio).toFixed(2)
+}
+$('estimate').value='≈ '+fmt(n*ratio)+' raciones. Las raciones son estimadas. Ajusta las cantidades sin cifra. Las unidades se redondean.'
+$('list').innerHTML=i.map(([name,q,u='g'])=>'<label class="row ingredient"><span><input type="checkbox"> '+name+'</span><strong>'+(q?fmt(u==='ud'?Math.max(1,Math.round(q*ratio)):q*ratio)+' '+u:'')+'</strong></label>').join('')
+}
+$('people').onchange=()=>scale('people')
+$('base').onchange=()=>scale('base')
+$('amount').oninput=()=>scale('amount')
+function guide(k){
+index=k
+let s=current[6],active=k>=0&&k<s.length
+$('guide').hidden=!active;$('method').hidden=active
+$('cook').textContent=active?'Ver todos los pasos':'Empezar a cocinar'
+if(active){
+$('count').textContent='Paso '+(k+1)+' de '+s.length
+$('step').textContent=s[k];$('prev').disabled=!k;$('next').textContent=k===s.length-1?'Terminar':'Siguiente'
+$('guide').scrollIntoView({block:'center'})
+}
+}
+$('cook').onclick=()=>guide($('guide').hidden?0:-1)
+$('next').onclick=()=>guide(index+1)
+$('prev').onclick=()=>guide(index-1)
+function route(){
+current=recipes.find(r=>r[0]===location.hash.slice(1))
+$('home').hidden=!!current;$('detail').hidden=!current
+wake()
+if(current){
+let [id,c,t,n,i,note,s]=current
+$('title').textContent=t;$('type').textContent=c;$('note').textContent=note
+$('people').value=n;$('base').innerHTML=''
+i.forEach(([name,q,u],k)=>{if(q&&!u)$('base').add(new Option(name,k))})
+$('steps').innerHTML=s.map(x=>'<li>'+x+'</li>').join('')
+scale('people');guide(-1)
+}
+scrollTo(0,0)
+}
+window.onhashchange=route;render();route()
+</script></html>
